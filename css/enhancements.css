@@ -1,0 +1,155 @@
+/* Pulse Wave: visual polish, light theme, top bar, queue panel.
+ * Load after index.css and mobile-layout.css. */
+
+:root {
+  --slider-track: rgba(255, 255, 255, .22);
+  --row-bg: rgba(255, 255, 255, .02);
+  --line: rgba(255, 255, 255, .06);
+  --player-bg: rgba(20, 19, 20, .85);
+  --player-bg-solid: #1b1a1c;
+  --nav-bg: #141314;
+  --glow: rgba(107, 33, 255, .28);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg-color: #f5f3fa;
+  --surface-color: #ffffff;
+  --surface-hover: #ece7f7;
+  --primary-light: #5b2bd1;
+  --text-main: #1c1a24;
+  --text-muted: #5f5a72;
+  --slider-track: rgba(28, 26, 36, .16);
+  --row-bg: rgba(28, 26, 36, .035);
+  --line: rgba(28, 26, 36, .09);
+  --player-bg: rgba(255, 255, 255, .9);
+  --player-bg-solid: #ffffff;
+  --nav-bg: #ffffff;
+  --glow: rgba(107, 33, 255, .18);
+}
+
+body { transition: background-color .3s var(--ease), color .3s var(--ease); }
+
+/* ----- Accessibility ----- */
+:focus-visible { outline: 2px solid var(--primary-light); outline-offset: 2px; border-radius: 6px; }
+.skip-link { position: fixed; left: 12px; top: -60px; z-index: 3000; background: var(--primary-color); color: #fff; padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 600; transition: top .2s var(--ease); }
+.skip-link:focus { top: 12px; }
+
+/* ----- Cards ----- */
+.card { border-color: var(--line); transition: transform .3s var(--ease), box-shadow .3s var(--ease), background-color .2s; }
+.card:hover { box-shadow: 0 16px 32px var(--glow), 0 4px 10px rgba(0, 0, 0, .25); }
+.card-img { transition: transform .5s var(--ease); }
+.card:hover .card-img { transform: scale(1.06); }
+.card-play-btn { box-shadow: 0 6px 16px var(--glow); }
+.card-play-btn:hover { transform: scale(1.08); }
+
+/* ----- Hero (always dark, so it keeps light text in the light theme) ----- */
+.hero-banner { --text-main: #e5e2e3; --text-muted: #cbc3da; --primary-light: #cebdff; isolation: isolate; }
+/* Blurred cover as the banner background (set by updateHero via --hero-bg). */
+.hero-banner::before { content: ""; position: absolute; inset: -30px; z-index: -2; background: var(--hero-bg, none) center / cover no-repeat; filter: blur(22px) saturate(1.2); }
+.hero-banner::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(27, 12, 43, .55), rgba(27, 12, 43, .92)); }
+.hero-img { transition: transform .6s var(--ease); }
+.hero-banner:hover .hero-img { transform: scale(1.04) rotate(-1.5deg); }
+
+/* ----- Song rows ----- */
+.song-row { background-color: var(--row-bg); border-color: var(--line); transition: background-color .2s, border-color .2s, transform .25s var(--ease); }
+.song-row:hover { transform: translateX(3px); }
+.song-row.is-current { background: linear-gradient(90deg, var(--glow), transparent 80%); border-color: var(--glow); }
+.song-row.is-current .song-title { color: var(--primary-light); }
+.song-action-btn { transition: color .2s, transform .2s var(--ease); }
+.song-action-btn:hover { transform: scale(1.12); }
+.queue-action-btn { margin-left: 8px; }
+
+.eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; margin-left: 8px; vertical-align: middle; }
+.eq i { width: 3px; height: 3px; background: var(--primary-light); border-radius: 1px; animation: eqBar 1s ease-in-out infinite; animation-play-state: paused; }
+.eq i:nth-child(2) { animation-delay: .25s; }
+.eq i:nth-child(3) { animation-delay: .5s; }
+body.is-playing .eq i { animation-play-state: running; }
+@keyframes eqBar { 0%, 100% { height: 3px; } 50% { height: 12px; } }
+
+/* ----- Player bar ----- */
+footer.player-bar { background-color: var(--player-bg); border-top-color: var(--line); transition: background-color .3s var(--ease); }
+.player-cover { transition: box-shadow .4s var(--ease); }
+body.is-playing .player-cover { animation: coverGlow 2.6s ease-in-out infinite; }
+@keyframes coverGlow { 0%, 100% { box-shadow: 0 0 0 1px var(--glow), 0 0 10px var(--glow); } 50% { box-shadow: 0 0 0 1px var(--primary-light), 0 0 22px var(--glow); } }
+.control-btn { transition: transform .2s var(--ease), color .2s, background-color .2s; }
+.control-btn:hover { transform: scale(1.1); }
+.control-btn:active { transform: scale(.94); }
+.slider::-webkit-slider-thumb { transition: transform .15s var(--ease); }
+.slider:hover::-webkit-slider-thumb { transform: scale(1.25); }
+.player-actions { gap: 8px; }
+.player-actions .control-btn { min-width: 36px; min-height: 36px; }
+
+html[data-theme="light"] .btn-play,
+html[data-theme="light"] footer.player-bar .control-btn.btn-play { background: var(--primary-color); color: #fff; }
+html[data-theme="light"] .btn-play-hero { box-shadow: 0 4px 14px var(--glow); }
+html[data-theme="light"] .hero-banner { box-shadow: 0 10px 30px rgba(28, 26, 36, .18); }
+
+/* ----- Recently played ----- */
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.text-btn { background: none; border: none; color: var(--text-muted); font: inherit; font-size: 13px; cursor: pointer; padding: 6px 8px; border-radius: 8px; }
+.text-btn:hover { color: var(--primary-light); }
+#recent-section[hidden], .queue-panel[hidden], .topbar[hidden] { display: none; }
+
+/* ----- Top bar (phones and tablets) ----- */
+.topbar { display: none; }
+.icon-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; width: 44px; height: 44px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; transition: color .2s, background-color .2s; }
+.icon-btn:hover { color: var(--primary-light); background: var(--row-bg); }
+.theme-btn .material-symbols-outlined, .queue-btn .material-symbols-outlined { font-size: 22px; }
+
+/* ----- Queue panel ----- */
+.queue-panel { position: fixed; right: 16px; bottom: calc(var(--player-height) + 16px); width: min(360px, calc(100vw - 24px)); max-height: 60vh; display: flex; flex-direction: column; background: var(--surface-color); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 50px rgba(0, 0, 0, .4); z-index: 1500; overflow: hidden; animation: panelIn .25s var(--ease); }
+@keyframes panelIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.queue-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 8px; }
+.queue-head h3 { font-size: 16px; font-weight: 700; }
+.queue-actions { display: inline-flex; align-items: center; gap: 4px; }
+.queue-clear, .queue-close, .queue-remove { background: none; border: none; color: var(--text-muted); cursor: pointer; font: inherit; border-radius: 8px; }
+.queue-clear { font-size: 13px; padding: 6px 8px; }
+.queue-close, .queue-remove { font-size: 22px; line-height: 1; width: 32px; height: 32px; }
+.queue-clear:hover, .queue-close:hover, .queue-remove:hover { color: var(--primary-light); }
+.queue-now { padding: 0 16px 8px; font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.queue-list { list-style: none; overflow: auto; padding: 0 8px 10px; }
+.queue-item { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px; }
+.queue-item:hover { background: var(--row-bg); }
+.queue-item img { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; }
+.queue-item div { flex: 1; min-width: 0; }
+.queue-item b, .queue-item small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.queue-item b { font-size: 14px; }
+.queue-item small { color: var(--text-muted); font-size: 12px; }
+.queue-empty { padding: 18px 12px; color: var(--text-muted); font-size: 14px; text-align: center; }
+
+@media (max-width: 1000px) {
+  .topbar { position: fixed; top: 0; left: 0; right: 0; height: calc(56px + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) 12px 0 16px; display: flex; align-items: center; justify-content: space-between; background: var(--bg-color); border-bottom: 1px solid var(--line); z-index: 1100; }
+  main { padding-top: calc(72px + env(safe-area-inset-top, 0px)); }
+  .topbar-brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 18px; }
+  .topbar-brand .material-symbols-outlined { color: var(--primary-light); }
+  .topbar-actions { display: flex; gap: 4px; }
+  footer.player-bar { background-color: var(--player-bg-solid); }
+  #mobile-top-nav { background: var(--nav-bg); border-top-color: var(--line); }
+  html[data-theme="light"] #mobile-top-nav .mobile-nav-btn.active { color: var(--primary-color); }
+  .queue-panel { right: 12px; bottom: calc(var(--phone-nav-height, 72px) + var(--phone-player-height, 74px) + 12px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 600px) {
+  .song-play-icon { display: none; }
+}
+@media (max-width: 420px) {
+  .song-num { display: none; }
+}
+
+/* Phones: roomier rows, solid panels, clearer active tab. */
+@media (max-width: 600px) {
+  .song-duration { display: none; }
+  .song-action-btn { min-width: 36px; width: 36px; padding: 0; justify-content: center; }
+  .queue-action-btn { margin-left: 0; }
+  #mobile-top-nav .mobile-nav-btn.active { background: rgba(107, 33, 255, .28); }
+  html[data-theme="light"] #mobile-top-nav .mobile-nav-btn.active { background: rgba(107, 33, 255, .12); }
+  .toast, .playlist-toast { max-width: calc(100vw - 24px); }
+}
+
+/* Touch screens have no real hover: avoid sticky lift/shift after a tap. */
+@media (hover: none) {
+  .song-row:hover, .card:hover, .control-btn:hover, .song-action-btn:hover, .card-play-btn:hover { transform: none; }
+  .card:hover { box-shadow: none; }
+  .card:hover .card-img, .hero-banner:hover .hero-img { transform: none; }
+}

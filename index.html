@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
+    <title>Pulse Wave — Music Player Template</title>
+    <meta name="description" content="Pulse Wave is a responsive music streaming UI template with search, favorites, playlists and a full player bar. Plain HTML, CSS and JavaScript." />
+    <meta name="theme-color" content="#131314" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23131314'/%3E%3Cpath d='M8 36c6-12 12-12 18 0s12 12 18 0 8-8 12-4' fill='none' stroke='%23cebdff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&display=swap"
+        rel="stylesheet" />
+
+    <script>try{if(localStorage.getItem("pulseWaveTheme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+    <link rel="stylesheet" href="css/index.css" />
+    <link rel="stylesheet" href="css/mobile-layout.css" />
+    <link rel="stylesheet" href="css/enhancements.css" />
+
+    <script src="js/player.js" defer></script>
+    <script src="js/index.js" defer></script>
+    <script src="js/playlist-ui.js" defer></script>
+    <script src="js/mobile-nav.js" defer></script>
+    <script src="js/features.js" defer></script>
+
+</head>
+
+<body>
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="topbar">
+    <div class="topbar-brand"><span class="material-symbols-outlined" aria-hidden="true">waves</span>Pulse Wave</div>
+    <div class="topbar-actions">
+        <button type="button" class="icon-btn queue-btn" data-queue-toggle aria-label="Open play queue" aria-expanded="false"><span class="material-symbols-outlined" aria-hidden="true">queue_music</span></button>
+        <button type="button" class="icon-btn theme-btn" data-theme-toggle aria-label="Switch to light theme"><span class="material-symbols-outlined" aria-hidden="true">light_mode</span></button>
+    </div>
+</header>
+
+<aside>
+    <div class="brand">
+        <span class="material-symbols-outlined">waves</span>
+        Pulse Wave
+    </div>
+    <nav>
+        <a href="#" class="nav-btn active" onclick="navigateTo('home', event)">
+            <span class="material-symbols-outlined">home</span>
+            Home
+        </a>
+        <a href="#" class="nav-btn" onclick="navigateTo('search', event)">
+            <span class="material-symbols-outlined">search</span>
+            Search
+        </a>
+        <a href="#" class="nav-btn" onclick="navigateTo('library', event)">
+            <span class="material-symbols-outlined">library_music</span>
+            Library
+        </a>
+    </nav>
+</aside>
+
+    <main id="main-content" tabindex="-1">
+
+        <div class="view active" id="view-home">
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <span class="hero-tag">NEW RELEASE</span>
+                    <h1 class="hero-title">Neon Pulse</h1>
+                    <p class="hero-desc">Experience a new dimension of electronic music. The album "Hyperion Dreams" is now available in high quality.</p>
+                    <button class="btn-play-hero" onclick="playSong('Neon Pulse')">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                        Listen now
+                    </button>
+                </div>
+                <img class="hero-img" src="img/covers/06.jpg" alt="Neon Pulse album cover"/>
+            </div>
+
+            <section id="recent-section" hidden>
+                <div class="section-head">
+                    <h2 class="section-title">Recently played</h2>
+                    <button type="button" class="text-btn" id="recent-clear">Clear</button>
+                </div>
+                <div class="grid-layout" id="recent-grid"></div>
+            </section>
+
+            <h2 class="section-title">Recommended for you</h2>
+                <ul id="tracks-list" class="song-list"></ul>
+                <button class="btn-play-hero" id="load-more-tracks">Show more</button>
+            <div class="grid-layout">
+                <div class="card" onclick="playSong('Electric Moonlight')">
+                    <div class="card-img-wrapper">
+                        <img class="card-img" src="img/covers/01.jpg" alt="Electric Moonlight cover"/>
+                        <button class="card-play-btn"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span></button>
+                    </div>
+                    <div class="card-title">Electric Moonlight</div>
+                    <div class="card-subtitle">Neon Horizon</div>
+                </div>
+
+                <div class="card" onclick="playSong('Midnight Lofi')">
+                    <div class="card-img-wrapper">
+                        <img class="card-img" src="img/covers/04.jpg" alt="Midnight Lofi cover"/>
+                        <button class="card-play-btn"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span></button>
+                    </div>
+                    <div class="card-title">Midnight Lofi</div>
+                    <div class="card-subtitle">Chill Beats</div>
+                </div>
+
+                <div class="card" onclick="playSong('Starlight Orbit')">
+                    <div class="card-img-wrapper">
+                        <img class="card-img" src="img/covers/05.jpg" alt="Starlight Orbit cover"/>
+                        <button class="card-play-btn"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span></button>
+                    </div>
+                    <div class="card-title">Starlight Orbit</div>
+                    <div class="card-subtitle">Cosmic Voyager</div>
+                </div>
+
+                <div class="card" onclick="playSong('Digital Soul')">
+                    <div class="card-img-wrapper">
+                        <img class="card-img" src="img/covers/02.jpg" alt="Digital Soul cover"/>
+                        <button class="card-play-btn"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span></button>
+                    </div>
+                    <div class="card-title">Digital Soul</div>
+                    <div class="card-subtitle">Chrome Static</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="view" id="view-search">
+            <h2 class="section-title">Search music</h2>
+
+            <div class="search-container">
+                <span class="material-symbols-outlined">search</span>
+                <input type="text" id="search-input" aria-label="Search music" placeholder="Songs, artists or genres..." />
+            </div>
+
+            <div id="search-results-container" style="display: none; margin-top: 24px;">
+                <h3 id="search-results-title" style="margin-bottom: 16px; font-size: 18px; font-weight: 600;">Found songs</h3>
+                <div class="song-list" id="search-songs-list">
+                </div>
+            </div>
+
+            <div id="genres-section">
+                <h3 style="margin-bottom: 16px; font-size: 18px; font-weight: 600;">Popular genres</h3>
+                <div class="grid-layout" id="search-grid">
+                    <div class="card genre-card" style="background: linear-gradient(135deg, #e02c5c, #f77737);" onclick="quickSearch('Pop')">
+                        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 30px;">🎤 Pop</h3>
+                        <p style="font-size: 12px; opacity: 0.8;">The most popular hits</p>
+                    </div>
+                    <div class="card genre-card" style="background: linear-gradient(135deg, #1b8a5a, #0bb8cf);" onclick="quickSearch('Rock')">
+                        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 30px;">🎸 Rock</h3>
+                        <p style="font-size: 12px; opacity: 0.8;">Classic rock hits</p>
+                    </div>
+                    <div class="card genre-card" style="background: linear-gradient(135deg, #8c2cf5, #ff2a85);" onclick="quickSearch('Electronic')">
+                        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 30px;">⚡ Electronic</h3>
+                        <p style="font-size: 12px; opacity: 0.8;">Latest electronic music</p>
+                    </div>
+                    <div class="card genre-card" style="background: linear-gradient(135deg, #1f45fc, #00ced1);" onclick="quickSearch('Lo-fi')">
+                        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 30px;">🎧 Lo-fi</h3>
+                        <p style="font-size: 12px; opacity: 0.8;">Relaxing atmosphere</p>
+                    </div>
+                </div>
+
+                <div id="trends-section" style="margin-top: 48px;">
+                    <h3 style="margin-bottom: 16px; font-size: 18px; font-weight: 600;">Trending now</h3>
+                    <div class="song-list">
+                        <div class="song-row" onclick="playSong('Electric Moonlight')">
+                            <div class="song-num" style="color: var(--primary-color); font-weight: 700;">1</div>
+                            <img class="song-cover" src="img/covers/01.jpg" alt=""/>
+                            <div class="song-info">
+                                <div class="song-title">Electric Moonlight</div>
+                                <div class="song-artist">Neon Horizon</div>
+                            </div>
+                            <div class="song-album">After Dark</div>
+                            <div class="song-duration">3:45</div>
+                            <button class="song-action-btn" onclick="toggleFavorite(event, this)">
+                                <span class="material-symbols-outlined">favorite</span>
+                            </button>
+                        </div>
+
+                        <div class="song-row" onclick="playSong('Digital Soul')">
+                            <div class="song-num" style="color: var(--primary-color); font-weight: 700;">2</div>
+                            <img class="song-cover" src="img/covers/02.jpg" alt=""/>
+                            <div class="song-info">
+                                <div class="song-title">Digital Soul</div>
+                                <div class="song-artist">Chrome Static</div>
+                            </div>
+                            <div class="song-album">The Grid</div>
+                            <div class="song-duration">4:12</div>
+                            <button class="song-action-btn" onclick="toggleFavorite(event, this)">
+                                <span class="material-symbols-outlined">favorite</span>
+                            </button>
+                        </div>
+
+                        <div class="song-row" onclick="playSong('Rainy Rooftops')">
+                            <div class="song-num" style="color: var(--primary-color); font-weight: 700;">3</div>
+                            <img class="song-cover" src="img/covers/03.jpg" alt=""/>
+                            <div class="song-info">
+                                <div class="song-title">Rainy Rooftops</div>
+                                <div class="song-artist">Lo-fi Echo</div>
+                            </div>
+                            <div class="song-album">Cozy Vibes</div>
+                            <div class="song-duration">2:58</div>
+                            <button class="song-action-btn" onclick="toggleFavorite(event, this)">
+                                <span class="material-symbols-outlined">favorite</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="view" id="view-library">
+            <h2 class="section-title">Your library</h2>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchLibraryTab('all', this)">All tracks</button>
+                <button class="tab-btn" onclick="switchLibraryTab('favorites', this)">Favorites</button>
+            </div>
+
+            <div class="grid-layout" id="library-playlists">
+                <div class="card" onclick="switchLibraryTab('favorites', this)">
+                    <div class="card-img-wrapper" style="background: linear-gradient(135deg, var(--primary-color), #201f20); display:flex; align-items:center; justify-content:center;">
+                        <span class="material-symbols-outlined" style="font-size: 64px; color: #fff; font-variation-settings: 'FILL' 1;">favorite</span>
+                    </div>
+                    <div class="card-title">Favorite songs</div>
+                    <div class="card-subtitle">Your personal list</div>
+                </div>
+                <div class="card" onclick="switchLibraryTab('all', this)">
+                    <div class="card-img-wrapper" style="background: linear-gradient(135deg, #4ecdc4, #44a08d); display:flex; align-items:center; justify-content:center;">
+                        <span class="material-symbols-outlined" style="font-size: 64px; color: #fff; font-variation-settings: 'FILL' 1;">music_note</span>
+                    </div>
+                    <div class="card-title">All tracks</div>
+                    <div class="card-subtitle">6 tracks</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 32px; margin-bottom: 16px; font-size: 18px; font-weight: 600;">Recently added</h3>
+            <div class="song-list" id="library-songs-list">
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="player-bar">
+        <div class="player-song-info">
+            <img class="player-cover" id="current-cover" src="img/covers/06.jpg" alt="Now playing cover"/>
+            <div class="player-text">
+                <div class="player-title" id="current-title">Neon Pulse</div>
+                <div class="player-artist" id="current-artist">Hyperion Dreams</div>
+            </div>
+        </div>
+
+        <div class="player-controls">
+            <div class="control-buttons">
+                <button type="button" class="control-btn" onclick="toggleShuffle()" aria-label="Shuffle"><span class="material-symbols-outlined" id="shuffle-icon">shuffle</span></button>
+                <button type="button" class="control-btn" onclick="playPrevious()" aria-label="Previous track"><span class="material-symbols-outlined">skip_previous</span></button>
+                <button type="button" class="control-btn btn-play" id="play-btn" onclick="togglePlay()" aria-label="Play or pause">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                </button>
+                <button type="button" class="control-btn" onclick="playNext()" aria-label="Next track"><span class="material-symbols-outlined">skip_next</span></button>
+                <button type="button" class="control-btn" onclick="toggleRepeat()" aria-label="Repeat"><span class="material-symbols-outlined" id="repeat-icon">repeat</span></button>
+            </div>
+
+            <div class="progress-container">
+                <span class="time-label" id="current-time">0:00</span>
+                <input class="slider" id="progress-bar" aria-label="Seek" type="range" min="0" max="100" value="0" oninput="seekTrack(this.value)"/>
+                <span class="time-label" id="total-time">0:00</span>
+            </div>
+        </div>
+
+        <div class="player-actions">
+            <div class="volume-controls">
+                <span class="material-symbols-outlined" style="font-size: 20px;">volume_up</span>
+                <input class="slider" aria-label="Volume" type="range" min="0" max="100" value="75" oninput="changeVolume(this.value)"/>
+            </div>
+            <button type="button" class="control-btn queue-btn" data-queue-toggle aria-label="Open play queue" aria-expanded="false" title="Queue (Q)"><span class="material-symbols-outlined" aria-hidden="true">queue_music</span></button>
+            <button type="button" class="control-btn theme-btn" data-theme-toggle aria-label="Switch to light theme" title="Theme (T)"><span class="material-symbols-outlined" aria-hidden="true">light_mode</span></button>
+        </div>
+    </footer>
+
+    <audio id="audio" preload="metadata"></audio>
+
+<nav id="mobile-top-nav" class="mobile-top-nav" aria-label="Main navigation">
+  <div class="mobile-nav">
+    <button type="button" class="mobile-nav-btn active" data-target="home" aria-label="Home"><span class="material-symbols-outlined">home</span><span class="mobile-nav-text">Home</span></button>
+    <button type="button" class="mobile-nav-btn" data-target="search" aria-label="Search"><span class="material-symbols-outlined">search</span><span class="mobile-nav-text">Search</span></button>
+    <button type="button" class="mobile-nav-btn" data-target="library" aria-label="Library"><span class="material-symbols-outlined">library_music</span><span class="mobile-nav-text">Library</span></button>
+  </div>
+</nav>
+
+</body>
+</html>

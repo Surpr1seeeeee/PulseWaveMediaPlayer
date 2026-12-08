@@ -1,0 +1,191 @@
+/* Phone-only bottom navigation and compact now-playing player.
+ * Active up to 1000px (phones and tablets) because the sidebar is hidden there.
+ * Must be loaded after index.css.
+ */
+
+/* Base (hidden) state of the mobile navigation. */
+#mobile-top-nav { display: none; }
+.mobile-nav { display: flex; gap: 8px; width: 100%; }
+.mobile-nav-btn { background: none; border: none; color: var(--text-muted); display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer; }
+.mobile-nav-btn .material-symbols-outlined { font-size: 20px; }
+.mobile-nav-btn.active { color: #fff; }
+
+@media (max-width: 1000px) {
+  :root {
+    --phone-nav-height: 72px;
+    --phone-player-height: 74px;
+  }
+
+  body {
+    padding-bottom: calc(var(--phone-nav-height) + var(--phone-player-height) + env(safe-area-inset-bottom));
+  }
+
+  /* Phone navigation at the bottom. */
+  #mobile-top-nav {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: calc(var(--phone-nav-height) + env(safe-area-inset-bottom));
+    padding: 6px 10px env(safe-area-inset-bottom);
+    display: flex;
+    align-items: flex-start;
+    background: rgba(20, 19, 20, .96);
+    border-top: 1px solid rgba(255,255,255,.08);
+    border-bottom: 0;
+    z-index: 1200;
+  }
+
+  #mobile-top-nav .mobile-nav {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 4px;
+    overflow: visible;
+  }
+
+  /* Icons only: hide labels under the buttons on phones. */
+  #mobile-top-nav .mobile-nav-btn {
+    min-width: 0;
+    min-height: 56px;
+    flex: 1 1 0;
+    padding: 5px 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    color: var(--text-muted);
+    background: transparent;
+    border-radius: 10px;
+    font-size: 0;
+  }
+
+  #mobile-top-nav .mobile-nav-btn.active {
+    color: #fff;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  #mobile-top-nav .mobile-nav-btn .material-symbols-outlined {
+    font-size: 30px;
+    line-height: 1;
+  }
+
+  #mobile-top-nav .mobile-nav-text {
+    display: none;
+  }
+
+  /* Player sits immediately above the bottom navigation. */
+  footer.player-bar {
+    bottom: calc(var(--phone-nav-height) + env(safe-area-inset-bottom));
+    height: var(--phone-player-height);
+    min-height: var(--phone-player-height);
+    padding: 7px 12px 9px;
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    grid-template-rows: 1fr 8px;
+    column-gap: 10px;
+    row-gap: 5px;
+    border-radius: 0;
+    border-top: 1px solid rgba(255,255,255,.1);
+    background: rgba(27, 26, 28, .98);
+  }
+
+  footer.player-bar .player-song-info {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    width: auto;
+    min-width: 0;
+  }
+
+  footer.player-bar .player-cover {
+    width: 42px;
+    height: 42px;
+    margin-right: 8px;
+    border-radius: 6px;
+  }
+
+  footer.player-bar .player-text {
+    display: block;
+    min-width: 0;
+  }
+
+  footer.player-bar .player-title,
+  footer.player-bar .player-artist {
+    max-width: 40vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  footer.player-bar .player-title { font-size: 12px; }
+  footer.player-bar .player-artist { font-size: 11px; }
+
+  /* The progress bar lives inside .player-controls; flatten it so both children join the grid. */
+  footer.player-bar .player-controls {
+    display: contents;
+  }
+
+  footer.player-bar .control-buttons {
+    grid-column: 3;
+    grid-row: 1;
+    gap: 0;
+    justify-content: flex-end;
+  }
+
+  footer.player-bar .control-buttons .control-btn:not(.btn-play) {
+    display: none;
+  }
+
+  /* Slightly smaller play/pause button. */
+  footer.player-bar .control-btn.btn-play {
+    display: inline-flex;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+    background: #fff;
+    color: #111;
+  }
+
+  footer.player-bar .control-btn.btn-play .material-symbols-outlined {
+    font-size: 23px;
+  }
+
+  /* Larger and easier-to-use progress bar. */
+  footer.player-bar .progress-container {
+    display: block;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    max-width: none;
+    height: 8px;
+  }
+
+  footer.player-bar .progress-container .time-label { display: none; }
+  footer.player-bar .progress-container .slider {
+    display: block;
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,.28);
+    border-radius: 8px;
+  }
+
+  footer.player-bar .progress-container .slider::-webkit-slider-thumb {
+    width: 14px;
+    height: 14px;
+  }
+
+  footer.player-bar .player-actions { display: none; }
+
+  /* Keep toast notifications above the bottom nav and the player. */
+  .playlist-toast { bottom: calc(var(--phone-nav-height) + var(--phone-player-height) + 16px + env(safe-area-inset-bottom)); }
+  main { padding-top: 72px; padding-bottom: 12px; }
+}
+
+@media (min-width: 1001px) {
+  #mobile-top-nav { display: none; }
+}
